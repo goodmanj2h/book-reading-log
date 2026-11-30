@@ -137,7 +137,8 @@ def parse_html_file(file_path):
         # 1. 제목 추출 (<title> 태그 우선, 없을 경우 h1/h2 태그에서 추출)
         title_match = re.search(r'<title>(.*?)</title>', content, re.IGNORECASE)
         if title_match:
-            title = title_match.group(1).split('-')[0].split('|')[0].strip()
+            # 일반 하이픈(-), 파이프(|)뿐만 아니라 긴 대시(—, –) 앞의 순수 책 제목만 추출합니다.
+            title = re.split(r'[-|—–]', title_match.group(1))[0].strip()
         else:
             t = re.search(r'<h[12][^>]*>(.*?)(?:<br>|</h[12]>)', content, re.IGNORECASE)
             title = re.sub(r'<[^>]+>', '', t.group(1)).strip() if t else path_obj.stem

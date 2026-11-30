@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로젝트 헤일메리 — Editorial Book Critique</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap');
+
+    :root {
+      --main-color: #0F1C2E;
+      --main-light: #1C2E4A;
+      --accent-color: #D49A3A;
+      --accent-soft: rgba(212, 154, 58, 0.12);
+      --bg-page: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --text-primary: #1A202C;
+      --text-secondary: #4A5568;
+      --text-muted: #718096;
+      --border-subtle: #E2DFD7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding: 48px 20px 80px;
+    }
+
+    .report-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: var(--bg-card);
+      border-top: 6px solid var(--main-color);
+      box-shadow: 0 24px 60px rgba(15, 28, 46, 0.08);
+      overflow: hidden;
+    }
+
+    /* Top Editorial Masthead */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 56px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .masthead-brand {
+      color: var(--main-color);
+      font-weight: 700;
+    }
+
+    /* Section Common */
+    section {
+      padding: 52px 56px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    /* 1. Hero Section */
+    .hero-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 100%);
+      padding-top: 56px;
+      padding-bottom: 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .cover-wrapper {
+      width: 240px;
+    }
+
+    .cover-wrapper img {
+      width: 100%;
+      height: auto;
+      display: block;
+      box-shadow: 0 20px 40px rgba(15, 28, 46, 0.22), 0 4px 12px rgba(15, 28, 46, 0.1);
+      border-radius: 2px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-category {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-color);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .book-title {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--main-color);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .book-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .book-credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding: 14px 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 22px;
+    }
+
+    .book-credits span strong {
+      color: var(--main-color);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .keyword-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--main-color);
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(212, 154, 58, 0.35);
+      padding: 6px 14px;
+      border-radius: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    /* Yes24 Embedded Widget Button */
+    .yes24-widget {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background-color: var(--main-color);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 3px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      max-width: 340px;
+      border-left: 4px solid var(--accent-color);
+    }
+
+    .yes24-widget:hover {
+      background-color: var(--main-light);
+      transform: translateY(-1px);
+    }
+
+    .yes24-widget-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .yes24-widget-label {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    .yes24-widget-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .yes24-widget-arrow {
+      font-size: 16px;
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    .author-bio-box {
+      margin-top: 36px;
+      padding: 24px 28px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--main-color);
+    }
+
+    .author-bio-box h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--main-color);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .author-bio-box p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    /* 2. Synopsis & Intention */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+    }
+
+    .sub-block h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--accent-color);
+      display: inline-block;
+    }
+
+    .sub-block p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      text-align: justify;
+    }
+
+    /* 3. The Core Quote */
+    .quote-section {
+      background-color: var(--main-color);
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .quote-section .section-eyebrow {
+      color: var(--accent-color);
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 72px;
+      line-height: 0.8;
+      color: var(--accent-color);
+      opacity: 0.85;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .quote-text {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #F8FAFC;
+      margin-bottom: 28px;
+      letter-spacing: -0.02em;
+    }
+
+    .quote-commentary {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 22px;
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.8;
+    }
+
+    /* 4. Critic's Report */
+    .critic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .critic-card {
+      background-color: #FAF9F6;
+      border: 1px solid var(--border-subtle);
+      padding: 28px 30px;
+    }
+
+    .critic-card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .critic-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background-color: var(--main-color);
+      color: #FFFFFF;
+    }
+
+    .critic-tag.limitation {
+      background-color: #64748B;
+    }
+
+    .critic-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--main-color);
+    }
+
+    .critic-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    /* 5. Paradigm Shift */
+    .shift-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--main-color);
+    }
+
+    .shift-table th {
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background-color: #FAF9F6;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--main-color);
+    }
+
+    .shift-table th.after-col {
+      color: var(--accent-color);
+      background-color: rgba(212, 154, 58, 0.07);
+    }
+
+    .shift-table td {
+      padding: 20px;
+      font-size: 14.5px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      width: 50%;
+    }
+
+    .shift-table td.before-cell {
+      color: var(--text-muted);
+    }
+
+    .shift-table td.after-cell {
+      color: var(--text-primary);
+      font-weight: 500;
+      background-color: rgba(212, 154, 58, 0.03);
+    }
+
+    .shift-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 6px;
+    }
+
+    /* 6. Curator's Note */
+    .curator-section {
+      background-color: #FAF9F6;
+    }
+
+    .one-liner {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .hashtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .hashtag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-color);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .recommendation-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-color);
+      padding: 24px 28px;
+    }
+
+    .recommendation-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 8px;
+    }
+
+    .recommendation-title {
+      font-family: 'Noto Serif KR', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--main-color);
+      margin-bottom: 10px;
+    }
+
+    .recommendation-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 16px 12px 48px;
+      }
+      .masthead, section {
+        padding: 32px 24px;
+      }
+      .hero-grid, .dual-grid, .critic-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .cover-wrapper {
+        width: 200px;
+        margin: 0 auto;
+      }
+      .book-title {
+        font-size: 28px;
+      }
+      .quote-text {
+        font-size: 19px;
+      }
+      .shift-table td, .shift-table th {
+        display: block;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <article class="report-container">
+    <header class="masthead">
+      <span class="masthead-brand">EDITORIAL BOOK CRITIQUE</span>
+      <span>SCIENCE FICTION · HARD SF ARCHIVE</span>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="cover-wrapper">
+          <img
+            src="https://wsrv.nl/?url=https://image.yes24.com/goods/101375755/XL"
+            alt="프로젝트 헤일메리 표지"
+            onerror="this.onerror=null; this.src='https://placehold.co/400x600/1B263B/C5A880?text=Cover+Image';"
+          >
+        </div>
+        <div class="hero-meta">
+          <div>
+            <div class="book-category">Hard Science Fiction</div>
+            <h1 class="book-title">프로젝트 헤일메리</h1>
+            <p class="book-subtitle">Project Hail Mary</p>
+
+            <div class="book-credits">
+              <span><strong>지은이</strong>앤디 위어 (Andy Weir)</span>
+              <span><strong>옮긴이</strong>강동혁</span>
+              <span><strong>출판사</strong>알에이치코리아(RHK)</span>
+            </div>
+
+            <div class="keyword-badges">
+              <span class="badge">가설 검증과 공학의 쾌감</span>
+              <span class="badge">종을 초월한 지적 연대</span>
+              <span class="badge">낙관적 휴머니즘 SF</span>
+            </div>
+          </div>
+
+          <a
+            class="yes24-widget"
+            href="https://www.yes24.com/product/goods/101375755"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="yes24-widget-text">
+              <span class="yes24-widget-label">YES24 ARCHIVE LINK</span>
+              <span class="yes24-widget-title">Yes24 도서 정보 보기</span>
+            </div>
+            <span class="yes24-widget-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="author-bio-box">
+        <h3>저자 소개 · 앤디 위어 (Andy Weir)</h3>
+        <p>
+          1972년 미국 캘리포니아 출생. 입자물리학자 아버지와 전기기술자 어머니 아래에서 자라며 일찍이 고전 SF를 탐독했다. 15세에 국립연구소 프로그래머로 채용될 만큼 뛰어난 공학적 역량을 지녔으며, 개인 블로그에 연재한 데뷔작 『마션』이 전 세계적 신드롬을 일으키며 전업 작가로 자리매김했다. 치밀한 물리학·화학 계산을 유머러스하고 속도감 있는 서사로 풀어내는 현대 하드 SF의 대표적 이야기꾼이다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Synopsis & Intention -->
+    <section>
+      <span class="section-eyebrow">02 · Synopsis &amp; Intention</span>
+      <h2 class="section-title">절망의 궤도에서 피어난 과학적 연대</h2>
+      <div class="dual-grid">
+        <div class="sub-block">
+          <h3>책의 내용</h3>
+          <p>
+            기억을 잃은 채 낯선 우주선에서 깨어난 중학교 과학 교사 라일랜드 그레이스. 점차 되살아나는 기억 속에서 그는 태양 에너지를 잠식하는 미지의 미생물 '아스트로파지'로 인해 지구가 멸망 위기에 처했고, 자신이 인류 최후의 편도 임무인 '헤일메리 프로젝트'의 유일한 생존자임을 깨닫는다. 해결책을 찾기 위해 도착한 타우 세티 항성계에서 그는 같은 위기를 겪고 있는 외계 지적 생명체 '로키'를 조우하며, 두 문명의 생존을 건 전례 없는 과학적 협력을 시작한다.
+          </p>
+        </div>
+        <div class="sub-block">
+          <h3>작가의 의도</h3>
+          <p>
+            앤디 위어는 인류가 직면한 거대한 재앙 앞에서도 냉소나 디스토피아로 침잠하지 않는다. 대신 과학적 방법론—관찰, 가설 수립, 실험, 실패와 수정—이 어떻게 절망을 돌파하는 가장 강력한 무기가 되는지 증명하려 한다. 나아가 지구라는 단일 문명의 생존기를 넘어, 언어와 생물학적 기반이 완전히 다른 타자와의 '소통과 신뢰'가 우주적 위기를 극복하는 궁극의 해답임을 역설한다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. The Core Quote -->
+    <section class="quote-section">
+      <span class="section-eyebrow">03 · The Core Quote</span>
+      <span class="quote-mark">&ldquo;</span>
+      <blockquote class="quote-text">
+        우주에는 무수히 많은 별이 있고, 그 별들 사이에는 상상조차 할 수 없는 어둠이 놓여 있다. 하지만 그 어둠 속에서 누군가와 손을 맞잡을 수 있다면, 우리는 결코 혼자가 아니다.
+      </blockquote>
+      <p class="quote-commentary">
+        소설의 표면적 동력은 정교한 물리학과 생물학의 퍼즐이지만, 독자의 심장을 울리는 본질은 '고립된 지성 간의 연대'에 있다. 라일랜드 그레이스와 로키가 서로의 언어를 해독하고 생사를 맡기는 과정은, 인간이 타자를 이해하려는 의지 자체가 가장 고차원적인 과학이자 윤리임을 일깨운다. 이 문장은 우리에게 묻는다. 생존의 벼랑 끝에서 당신은 계산기를 두드릴 것인가, 아니면 동료를 향해 기수를 돌릴 것인가.
+      </p>
+    </section>
+
+    <!-- 4. Critic's Report -->
+    <section>
+      <span class="section-eyebrow">04 · Critic's Report</span>
+      <h2 class="section-title">텍스트의 독창성과 구조적 한계</h2>
+      <div class="critic-grid">
+        <div class="critic-card">
+          <div class="critic-card-header">
+            <span class="critic-tag">Originality</span>
+            <h3>지적 쾌감과 정서적 울림의 정교한 결합</h3>
+          </div>
+          <p>
+            『마션』이 고립된 개인의 생존 공학에 집중했다면, 『프로젝트 헤일메리』는 '기억 상실'이라는 미스터리 구조와 현재·과거의 교차 편집을 통해 서사적 긴장감을 극대화했다. 특히 에리디아인 '로키'의 창조는 근래 SF 문학에서 가장 매력적인 외계 지성체 묘사 중 하나다. 시각이 아닌 음파로 세계를 인지하고 암모니아 대기에서 살아가는 존재를 물리적 개연성 안에서 구축해 내며, 하드 SF의 차가운 이성에 뜨거운 우정의 온기를 불어넣는 데 완벽히 성공했다.
+          </p>
+        </div>
+        <div class="critic-card">
+          <div class="critic-card-header">
+            <span class="critic-tag limitation">Limitation</span>
+            <h3>낙관적 문제 해결 도식의 반복</h3>
+          </div>
+          <p>
+            앤디 위어 특유의 '위기 발생 &rarr; 과학적 추론 &rarr; 기발한 해결'이라는 플롯 공식이 중반부 이후 다소 예측 가능하게 반복되는 경향이 있다. 또한 지구 측 프로젝트 총괄자 스트라트와 같은 주변 인물들이 서사적 기능에 충실한 나머지 다소 평면적으로 그려지며, 인류 멸망이라는 실존적 공포와 정치·사회적 갈등의 심연은 경쾌한 유머와 실용주의적 낙관론 아래 비교적 가볍게 처리된다는 점은 순수 문학적 깊이를 기대하는 독자에게 아쉬움으로 남을 수 있다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Paradigm Shift -->
+    <section>
+      <span class="section-eyebrow">05 · Paradigm Shift</span>
+      <h2 class="section-title">인식의 전환: 시야의 확장</h2>
+      <table class="shift-table">
+        <thead>
+          <tr>
+            <th>Before · 보편적 인식</th>
+            <th class="after-col">After · 획득한 시야</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="before-cell">
+              <span class="shift-label">외계 지성체와의 조우</span>
+              미지의 외계 존재는 인류를 위협하는 침략자이거나, 소통 불가능한 절대적 공포의 대상으로 인식된다.
+            </td>
+            <td class="after-cell">
+              <span class="shift-label">보편적 과학 언어를 통한 연대</span>
+              생물학적 조건이 달라도 수학·물리학이라는 우주 공통의 법칙과 호기심을 매개로 깊은 우정과 협력이 가능하다.
+            </td>
+          </tr>
+          <tr>
+            <td class="before-cell">
+              <span class="shift-label">영웅의 조건</span>
+              인류를 구하는 영웅은 두려움 없이 대의를 위해 기꺼이 희생하는 완벽하고 강인한 인물이어야 한다.
+            </td>
+            <td class="after-cell">
+              <span class="shift-label">불완전한 개인의 책임과 선택</span>
+              두려움에 도망치고 싶었던 평범한 개인이라도, 타자를 향한 애정과 책임감 앞에서 가장 숭고한 결단을 내릴 수 있다.
+            </td>
+          </tr>
+          <tr>
+            <td class="before-cell">
+              <span class="shift-label">하드 SF의 문턱</span>
+              정밀한 과학 이론을 다룬 하드 SF는 건조하고 난해하며, 전공자만 즐길 수 있는 장르로 여겨진다.
+            </td>
+            <td class="after-cell">
+              <span class="shift-label">가장 짜릿한 서사적 엔터테인먼트</span>
+              치밀한 과학적 추론 과정 그 자체가 어떤 스릴러보다 강렬한 몰입감과 지적 카타르시스를 선사한다.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. Curator's Note -->
+    <section class="curator-section">
+      <span class="section-eyebrow">06 · Curator's Note</span>
+      <p class="one-liner"><strong>우주 끝에서 피어난 과학과 우정의 찬가</strong></p>
+      <div class="hashtags">
+        <span class="hashtag">#프로젝트헤일메리</span>
+        <span class="hashtag">#앤디위어</span>
+        <span class="hashtag">#하드SF걸작</span>
+        <span class="hashtag">#지적연대</span>
+        <span class="hashtag">#과학적낙관주의</span>
+      </div>
+
+      <div class="recommendation-box">
+        <div class="recommendation-label">Curated Next Read · 연관 추천 도서</div>
+        <h3 class="recommendation-title">『당신 인생의 이야기』 — 테드 창 (Ted Chiang)</h3>
+        <p class="recommendation-desc">
+          『프로젝트 헤일메리』가 외계 지성체와의 '공학적·물리적 소통'을 통해 경이로운 연대를 그려냈다면, 테드 창의 대표작 『당신 인생의 이야기』는 외계 언어의 해독이 인간의 시간 인식과 자유의지를 어떻게 근본적으로 뒤바꾸는지를 탐구한다. 앤디 위어의 경쾌한 과학적 쾌감 이후, 언어와 우주에 대한 한층 깊은 철학적 사유로 나아가고 싶은 독자에게 완벽한 다음 여정이 될 것이다.
+        </p>
+      </div>
+    </section>
+  </article>
+</body>
+</html>
